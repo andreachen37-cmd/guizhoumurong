@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>牡蓉 HMRONG｜贵州高山牛肉 · 产品与渠道合作</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-warm: #FBF7EF;
+      --ink: #162238;
+      --ink-soft: #31425C;
+      --muted: #6F7785;
+      --border: #DED6C8;
+      --border-soft: #ECE4D6;
+
+      --navy-900: #162238;
+      --navy-800: #20324F;
+      --navy-700: #2C4264;
+
+      --orange-600: #C96E2C;
+      --orange-500: #E08235;
+      --orange-100: #F7E3D0;
+
+      --gold-500: #C7A564;
+      --gold-200: #E9D9AC;
+      --gold-100: #F5EBD2;
+
+      --font-cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      --font-latin: "Avenir Next", "SF Pro Display", "PingFang SC", system-ui, sans-serif;
+
+      --max: 1180px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-card: 0 10px 28px rgba(22, 34, 56, 0.09);
+      --shadow-soft: 0 18px 48px rgba(22, 34, 56, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-cjk);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    :focus-visible { outline: 3px solid var(--orange-500); outline-offset: 2px; border-radius: 4px; }
+
+    .kicker {
+      display: inline-block;
+      color: var(--orange-600);
+      font: 800 12px/1.3 var(--font-latin);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: var(--font-cjk); color: var(--navy-900); text-wrap: balance; }
+    h1 {
+      font-size: clamp(38px, 5.6vw, 64px);
+      line-height: 1.1;
+      letter-spacing: -.01em;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.14;
+      letter-spacing: -.005em;
+      font-weight: 800;
+    }
+    h3 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.24; font-weight: 700; }
+
+    /* ---- Header / nav ---- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(247, 244, 238, 0.86);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      width: min(100% - 40px, var(--max));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy-900);
+    }
+    .brand-logo {
+      display: block;
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-cn {
+      position: relative;
+      padding-left: 12px;
+      color: var(--muted);
+      font-family: var(--font-cjk);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: .08em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-cn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .nav-links a {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover { background: #fff; color: var(--navy-900); }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    }
+    .button.primary {
+      background: var(--orange-500);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(224, 130, 53, 0.28);
+    }
+    .button.primary:hover { background: var(--orange-600); transform: translateY(-2px); }
+    .button.secondary {
+      background: var(--surface);
+      color: var(--navy-900);
+      border-color: var(--border);
+    }
+    .button.secondary:hover { border-color: var(--navy-700); color: var(--navy-800); }
+    .button.ghost {
+      background: transparent;
+      color: var(--navy-800);
+      padding-inline: 10px;
+    }
+    .button.ghost::after { content: "→"; color: var(--orange-500); font-weight: 800; }
+    .button.ghost:hover { color: var(--orange-600); }
+    .nav-cta { min-height: 42px; padding: 9px 20px; font-size: 14.5px; }
+
+    /* ---- Section shell ---- */
+    .section {
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 104px) 0;
+      scroll-margin-top: 84px;
+    }
+    .contact { scroll-margin-top: 84px; }
+    #channel-plan { scroll-margin-top: 92px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .52fr);
+      align-items: end;
+      gap: clamp(20px, 5vw, 64px);
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+    .section-head .lede {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 42ch;
+    }
+    .section-head h2 { margin-top: 12px; }
+
+    /* ---- Hero ---- */
+    .hero {
+      width: min(100% - 40px, 1300px);
+      margin: 0 auto;
+      padding: clamp(40px, 6vw, 80px) 0 clamp(36px, 5vw, 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 1.02fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .hero-copy { display: grid; gap: 22px; align-content: center; }
+    .hero-copy h1 { max-width: 15ch; }
+    .hero-copy h1 .hl { color: var(--orange-600); }
+    .hero-eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--orange-500);
+      box-shadow: 0 0 0 4px rgba(224,130,53,.16);
+    }
+    .eyebrow-cn {
+      font-family: var(--font-cjk);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .06em;
+      color: var(--navy-900);
+    }
+    .eyebrow-en {
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
+    .lead {
+      max-width: 44ch;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 1.6vw, 20px);
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 580px;
+      margin-top: 8px;
+    }
+    .proof { border-top: 3px solid var(--navy-900); padding-top: 12px; }
+    .proof b {
+      display: block;
+      color: var(--navy-900);
+      font: 800 clamp(22px, 2.4vw, 28px)/1 var(--font-latin);
+      font-variant-numeric: tabular-nums;
+    }
+    .proof b small { font-size: 0.58em; font-weight: 700; margin-left: 2px; opacity: .88; }
+    .proof strong { display: block; margin-top: 8px; color: var(--navy-900); font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+    .proof span { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1054 / 1200;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--navy-900);
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 44%, rgba(13, 22, 40, 0.78));
+    }
+    .visual-caption {
+      position: absolute;
+      left: clamp(20px, 4vw, 36px);
+      right: clamp(20px, 4vw, 36px);
+      bottom: clamp(22px, 4vw, 34px);
+      z-index: 1;
+      display: grid;
+      gap: 8px;
+      color: #fff;
+    }
+    .visual-caption strong { font: 800 clamp(22px, 2.8vw, 32px)/1.1 var(--font-cjk); }
+    .visual-caption span { color: rgba(255, 255, 255, 0.82); font-size: 15px; line-height: 1.6; }
+
+    /* ---- Origin trust ---- */
+    .origin-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .trust-collage {
+      display: grid;
+      grid-template-columns: 1.1fr .78fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 440px;
+    }
+    .trust-collage figure {
+      position: relative;
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .trust-collage figure:first-child { grid-row: span 2; }
+    .trust-collage img { width: 100%; height: 100%; object-fit: cover; }
+    .trust-note {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.5;
+      box-shadow: var(--shadow-card);
+    }
+    .origin-copy { display: grid; gap: 14px; align-content: start; }
+    .info-card {
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 2.6vw, 28px);
+      display: grid;
+      gap: 10px;
+    }
+    .info-card h3 { color: var(--navy-900); }
+    .info-card p { color: var(--muted); line-height: 1.7; font-size: 15px; }
+    .info-card.navy { background: var(--navy-900); border-color: var(--navy-900); }
+    .info-card.navy h3 { color: #fff; }
+    .info-card.navy p { color: rgba(255, 255, 255, 0.82); }
+    .info-card.gold { background: var(--gold-100); border-color: var(--gold-200); }
+    .origin-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .metric {
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .metric b { display: block; color: var(--navy-900); font: 800 20px/1.1 var(--font-cjk); }
+    .metric span { display: block; margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+    /* ---- Product catalog (real per-product cards) ---- */
+    .cat-group { margin-top: clamp(32px, 4vw, 48px); }
+    .cat-group:first-of-type { margin-top: 8px; }
+    .cat-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: clamp(18px, 2.4vw, 26px);
+      border-bottom: 2px solid var(--navy-900);
+    }
+    .cat-group-head .idx {
+      font: 800 14px/1 var(--font-latin);
+      color: #fff;
+      background: var(--navy-900);
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+    .cat-group-head h3 { color: var(--navy-900); font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; }
+    .cat-group-head p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-left: auto; max-width: 46ch; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: clamp(16px, 2vw, 22px);
+    }
+    .pcard {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: var(--border); }
+    .pcard-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+    .pcard-media img { width: 100%; height: 100%; object-fit: cover; }
+    .pcard-body { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; flex: 1; }
+    .pcard-name { display: flex; align-items: baseline; gap: 8px; }
+    .pcard-name h4 { color: var(--navy-900); font-size: 18px; font-weight: 800; }
+    .pcard-name .form { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pcard-tags span {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pcard-tags span.hot { background: var(--orange-100); border-color: transparent; color: var(--orange-600); }
+    .pcard-desc { color: var(--ink-soft); font-size: 13.5px; line-height: 1.62; }
+    /* multi-spec price rows inside one product card */
+    .pcard-specs { margin-top: auto; display: grid; gap: 0; }
+    .pcard-specs li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    body.supply-ver .pcard-specs li { grid-template-columns: 1fr auto auto; }
+    .s-spec { color: var(--ink-soft); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .s-price { color: var(--orange-600); font: 800 17px/1 var(--font-latin); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .s-price small { font-size: 11px; margin-right: 1px; }
+    .s-supply {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-soft);
+    }
+    .s-supply b { color: var(--navy-800); }
+    body:not(.supply-ver) .supply-only { display: none !important; }
+    .price-note {
+      margin-top: clamp(20px, 3vw, 28px);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ---- Channels ---- */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .channel-card {
+      grid-column: span 2;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .channel-card.wide { grid-column: span 3; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border); }
+    .channel-card.featured {
+      background: var(--navy-900);
+      background-image: linear-gradient(135deg, rgba(224,130,53,.16), transparent 55%);
+      border-color: transparent;
+      color: #fff;
+    }
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .channel-tag {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: var(--orange-100);
+      color: var(--orange-600);
+      font: 700 12px/1 var(--font-cjk);
+      letter-spacing: .02em;
+    }
+    .channel-card.featured .channel-tag {
+      background: rgba(216, 179, 114, 0.18);
+      color: var(--gold-200);
+    }
+    .channel-num {
+      font: 800 13px/1 var(--font-latin);
+      letter-spacing: .08em;
+      color: var(--border);
+    }
+    .channel-card.featured .channel-num { color: rgba(255,255,255,.28); }
+    .channel-card h3 { color: var(--navy-900); font-size: 20px; margin-top: 2px; }
+    .channel-card.featured h3 { color: #fff; }
+    .channel-card p { color: var(--ink-soft); line-height: 1.68; font-size: 14.5px; }
+    .channel-card.featured p { color: rgba(255,255,255,.78); }
+    .channel-fit {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .channel-fit b { color: var(--navy-800); font-weight: 700; white-space: nowrap; }
+    .channel-card.featured .channel-fit {
+      border-top-color: rgba(255,255,255,.14);
+      color: rgba(255,255,255,.74);
+    }
+    .channel-card.featured .channel-fit b { color: var(--gold-200); }
+
+    .pathway {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .path-step {
+      padding: clamp(22px, 3vw, 30px);
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      border-right: 1px solid var(--border-soft);
+    }
+    .path-step:last-child { border-right: 0; }
+    .path-step small {
+      color: var(--orange-600);
+      font: 800 12px/1 var(--font-latin);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .path-step b {
+      color: var(--navy-900);
+      font: 800 clamp(22px, 2.4vw, 28px)/1.1 var(--font-cjk);
+      font-variant-numeric: tabular-nums;
+    }
+    .path-step span { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+    .info-card.miao {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 24px 24px;
+      border: 1px solid rgba(22, 34, 56, 0.22);
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 92% 88%, rgba(22, 34, 56, 0.05) 0%, transparent 58%),
+        url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27 viewBox=%270 0 140 140%27%3E%3Cg fill=%27none%27 stroke=%27%23162238%27 stroke-opacity=%270.075%27 stroke-width=%271.5%27%3E%3Cpath d=%27M70 10L84 44L118 30L104 64L138 78L104 92L118 126L84 112L70 146L56 112L22 126L36 92L2 78L36 64L22 30L56 44Z%27/%3E%3Cpolygon points=%2770,32 82,66 116,78 82,90 70,124 58,90 24,78 58,66%27/%3E%3Ccircle cx=%2770%27 cy=%2778%27 r=%2712%27/%3E%3Crect x=%2764%27 y=%2772%27 width=%2712%27 height=%2712%27 transform=%27rotate(45 70 78)%27/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center, right -14px bottom -18px;
+      background-size: auto, 136px 136px;
+    }
+    .info-card.miao::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background-color: #162238;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2716%27 viewBox=%270 0 40 16%27%3E%3Cline x1=%270%27 y1=%272%27 x2=%2740%27 y2=%272%27 stroke=%27%23D8B372%27 stroke-width=%270.9%27 stroke-opacity=%270.65%27/%3E%3Cline x1=%270%27 y1=%2714%27 x2=%2740%27 y2=%2714%27 stroke=%27%23D8B372%27 stroke-width=%270.9%27 stroke-opacity=%270.65%27/%3E%3Cpath d=%27M0 8L5 4L10 8L5 12Z M10 8L20 3L30 8L20 13Z M30 8L35 4L40 8L35 12Z%27 fill=%27none%27 stroke=%27%23D8B372%27 stroke-width=%271.1%27/%3E%3Cpath d=%27M20 5L23 8L20 11L17 8Z%27 fill=%27%23E06A2B%27/%3E%3Ccircle cx=%275%27 cy=%278%27 r=%271.2%27 fill=%27%23F3DFB6%27/%3E%3Ccircle cx=%2735%27 cy=%278%27 r=%271.2%27 fill=%27%23F3DFB6%27/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+    .miao-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #162238;
+      color: #F3DFB6;
+      border: 1px solid rgba(216, 179, 114, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .miao-badge svg { width: 13px; height: 13px; flex: 0 0 auto; }
+
+    /* ---- Gift ---- */
+    .gift-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(300px, .96fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .gift-gallery { display: grid; grid-template-columns: 1fr .74fr; gap: 12px; }
+    .gift-gallery figure {
+      margin: 0;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .gift-gallery img { width: 100%; height: 100%; object-fit: cover; min-height: 340px; }
+
+    /* ---- Contact ---- */
+    .contact {
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto clamp(48px, 7vw, 88px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--navy-900);
+      color: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .68fr);
+      gap: 28px;
+      padding: clamp(32px, 6vw, 64px);
+    }
+    .contact h2 { color: #fff; }
+    .contact .kicker { color: var(--gold-200); }
+    .contact > .contact-inner > div > p {
+      max-width: 48ch;
+      margin-top: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 16.5px;
+      line-height: 1.75;
+    }
+    .contact-card {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .contact-card h3 { color: #fff; }
+    .contact-line {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+    }
+    .contact-line strong { color: #fff; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .contact-card .button.secondary { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .contact-card .button.secondary:hover { background: rgba(255,255,255,0.18); }
+    .contact-qr {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .qr-slot {
+      flex: 0 0 auto;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      border: 1px dashed var(--border);
+    }
+    .qr-slot img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+    .qr-hint { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-align: center; line-height: 1.4; }
+    .contact-intro { display: grid; align-content: start; gap: 0; }
+    .coop-list {
+      margin: clamp(22px, 3vw, 30px) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0;
+      max-width: 48ch;
+    }
+    .coop-list li {
+      display: grid;
+      gap: 4px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .coop-list li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .coop-list strong {
+      position: relative;
+      padding-left: 18px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .coop-list strong::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--orange-500);
+    }
+    .coop-list span { padding-left: 18px; color: rgba(255, 255, 255, 0.72); font-size: 14.5px; line-height: 1.6; }
+    .qr-caption { color: #fff; font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .qr-caption span { color: rgba(255, 255, 255, 0.64); font-size: 12.5px; font-weight: 400; }
+
+    .site-footer {
+      padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* ---- Mobile sticky bar ---- */
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      display: none;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 44px rgba(22, 34, 56, 0.18);
+      opacity: 0;
+      transform: translate3d(0, calc(100% + 28px), 0);
+      pointer-events: none;
+      transition: opacity .28s ease, transform .32s cubic-bezier(.22, 1, .36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-bar.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+    .mobile-bar.in-products {
+      grid-template-columns: 1fr;
+    }
+    .mobile-bar.in-products a.sec {
+      display: none;
+    }
+    .mobile-bar a {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .mobile-bar a.sec { color: var(--navy-900); background: var(--surface-warm); border: 1px solid var(--border-soft); }
+    .mobile-bar a.pri { color: #fff; background: var(--orange-500); }
+
+    /* ---- Reveal ---- */
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { aspect-ratio: 16 / 10; max-height: 460px; }
+      .hero-copy h1 { max-width: 20ch; }
+      .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channel-card, .channel-card.wide { grid-column: span 1; }
+      .channel-card.featured { grid-column: span 2; }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-cta { min-height: 36px; padding: 6px 15px; font-size: 13.5px; background: transparent; color: var(--navy-900); border-color: var(--border); box-shadow: none; }
+      /* hero: tighten whitespace so it is less empty */
+      /* hero: lift the product image up under the headline so the opening
+         is not a wall of text; desktop layout is untouched */
+      .hero { display: flex; flex-direction: column; gap: 18px; }
+      .hero-copy { display: contents; }
+      .hero-eyebrow { order: 1; }
+      .hero-copy h1 { order: 2; max-width: none; }
+      .hero-visual { order: 3; aspect-ratio: 16 / 10; max-height: 300px; }
+      .lead { order: 4; }
+      .hero-actions { order: 5; }
+      .proof-row { order: 6; }
+      /* proof stats become a filled navy card for color + premium feel */
+      .proof-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        max-width: none;
+        padding: 6px 20px;
+        border-radius: var(--radius-md);
+        background: var(--navy-900);
+        background-image: linear-gradient(135deg, rgba(224,130,53,.14), transparent 46%);
+      }
+      .proof {
+        border-top: 1px solid rgba(255,255,255,.14);
+        padding: 15px 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        column-gap: 14px;
+      }
+      .proof:first-child { border-top: 0; }
+      .proof b { color: var(--gold-200); font-size: 26px; }
+      .proof strong { margin-top: 0; color: #fff; font-size: 14px; }
+      .proof span { margin-top: 2px; color: rgba(255,255,255,.68); font-size: 12px; }
+      .section-head,
+      .origin-panel,
+      .gift-layout,
+      .contact-inner { grid-template-columns: 1fr; }
+      .origin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pathway { grid-template-columns: 1fr; }
+      .path-step { border-right: 0; border-bottom: 1px solid var(--border-soft); }
+      .path-step:last-child { border-bottom: 0; }
+      .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channel-card, .channel-card.wide { grid-column: span 1; }
+      .channel-card.featured { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .nav { width: min(100% - 28px, var(--max)); min-height: 58px; }
+      .nav-cta {
+        display: inline-flex;
+        min-height: 34px;
+        padding: 6px 14px;
+        font-size: 13px;
+        background: transparent;
+        color: var(--navy-900);
+        border-color: var(--border);
+        box-shadow: none;
+        transition: opacity .24s ease, transform .24s ease;
+      }
+      body.hero-passed .nav-cta {
+        opacity: 0;
+        transform: translateY(-4px);
+        pointer-events: none;
+      }
+      .brand { gap: 9px; }
+      .brand-logo { height: 32px; }
+      .brand-cn { font-size: 12.5px; padding-left: 9px; letter-spacing: .05em; }
+      .hero, .section, .contact { width: min(100% - 28px, var(--max)); }
+      .section { padding: 48px 0; }
+      .hero { padding-top: 20px; padding-bottom: 24px; gap: 14px; align-items: center; }
+      .hero-eyebrow {
+        justify-content: center;
+        gap: 7px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 8px rgba(22, 34, 56, 0.04);
+      }
+      .eyebrow-dot { width: 6px; height: 6px; box-shadow: 0 0 0 3px rgba(224,130,53,.18); }
+      .eyebrow-cn { font-size: 12.5px; letter-spacing: .04em; }
+      .eyebrow-en { display: none; }
+      .hero-copy h1 { text-align: center; font-size: 32px; line-height: 1.15; letter-spacing: .02em; }
+      .hero-visual { width: 100%; aspect-ratio: 4 / 3; max-height: 290px; border-radius: 20px; }
+      .hero-visual::after { background: linear-gradient(180deg, transparent 52%, rgba(13, 22, 40, 0.84)); }
+      .visual-caption { left: 16px; right: 16px; bottom: 14px; gap: 4px; }
+      .visual-caption strong { font-size: 18px; line-height: 1.2; }
+      .visual-caption span { font-size: 12px; line-height: 1.45; color: rgba(255,255,255,.84); }
+      .lead {
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 32ch;
+        margin: 2px auto 0;
+        color: var(--ink-soft);
+      }
+      .hero-actions { width: 100%; display: flex; justify-content: center; }
+      .hero-actions .button.primary { width: 100%; max-width: 280px; min-height: 44px; font-size: 14.5px; }
+      .hero-actions .button.ghost { display: none; }
+      .proof-row {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 14px 6px;
+        margin-top: 2px;
+      }
+      .proof {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        padding: 2px 6px;
+        border-top: 0;
+        border-left: 1px solid rgba(255,255,255,.14);
+      }
+      .proof:first-child { border-left: 0; }
+      .proof b { font-size: 20px; line-height: 1.1; }
+      .proof strong { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.94); }
+      .proof span { margin-top: 2px; font-size: 10.5px; line-height: 1.35; color: rgba(255,255,255,.64); }
+      .trust-collage { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+      .trust-collage figure:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+      .trust-collage figure { aspect-ratio: 4 / 3; }
+      .origin-metrics { grid-template-columns: 1fr; }
+      .channel-grid { grid-template-columns: 1fr; }
+      .channel-card, .channel-card.wide, .channel-card.featured { grid-column: span 1; padding: 20px 18px 18px; }
+      .gift-gallery { grid-template-columns: 1fr; gap: 12px; }
+      .gift-gallery figure { aspect-ratio: 4 / 3; }
+      .gift-gallery img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .contact { border-radius: var(--radius-md); }
+      .contact-inner { display: flex; flex-direction: column; gap: 16px; padding: 24px 18px; }
+      .contact-intro { display: contents; }
+      .contact-intro .kicker { order: 1; }
+      .contact-intro h2 { order: 2; font-size: 24px; line-height: 1.2; }
+      .contact-intro > p { order: 3; margin-top: 0; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.78); }
+      .contact-card { order: 4; padding: 18px; gap: 12px; }
+      .contact-card h3 { font-size: 18px; }
+      .contact-line { grid-template-columns: 42px 1fr; gap: 8px; font-size: 13px; }
+      .contact-line strong { font-size: 15.5px; line-height: 1.4; }
+      .contact-qr { gap: 12px; padding-top: 14px; }
+      .qr-slot { width: 88px; height: 88px; }
+      .coop-list { order: 5; margin-top: 2px; }
+      .coop-list li { padding: 11px 0; }
+      .section-head h2 { font-size: 24px; text-wrap: balance; }
+      .cat-group-head p { margin-left: 0; }
+      .mobile-bar { display: grid; }
+      .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body data-od-id="hmrong-brochure-page">
+  <header class="site-header" data-od-id="site-header">
+    <nav class="nav" aria-label="主导航" data-od-id="main-nav">
+      <a class="brand" href="#top" aria-label="牡蓉 HMRONG 回到顶部" data-od-id="nav-brand">
+        <img class="brand-logo" src="assets/brand-logo.svg" width="98" height="38" alt="牡蓉 HMRONG">
+      </a>
+      <div class="nav-links">
+        <a href="#origin">产地背书</a>
+        <a href="#products">产品</a>
+        <a href="#channels">渠道合作</a>
+        <a href="#gift">礼盒定制</a>
+      </div>
+      <a class="button primary nav-cta" href="#contact" data-od-id="nav-consult-cta">咨询合作</a>
+    </nav>
+  </header>
+
+  <main id="top" data-od-id="page-main">
+    <section class="hero" data-od-id="hero-section">
+      <div class="hero-copy reveal" data-od-id="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span class="eyebrow-cn">渠道合作 · 产品招商手册</span>
+          <span class="eyebrow-en">CHANNEL &amp; PRODUCT CATALOG</span>
+        </div>
+        <h1>贵州纳雍<span class="hl">高山牛肉</span></h1>
+        <p class="lead">自有山顶牧场直供，手撕小袋、佐餐罐装到定制礼盒全线覆盖，价格带清晰，适配商超、文旅、团购与电商全渠道。</p>
+        <div class="hero-actions" data-od-id="hero-actions">
+          <a class="button primary" href="#products" data-od-id="hero-products-cta">查看产品系列</a>
+          <a class="button ghost" href="#channel-plan" data-od-id="hero-channel-plan-cta">看渠道价格带</a>
+        </div>
+        <div class="proof-row" aria-label="核心合作亮点">
+          <div class="proof"><b>2000<small>m</small></b><strong>山顶生态牧场</strong><span>产地直供 · 全程溯源</span></div>
+          <div class="proof"><b>10<small>款</small></b><strong>全线在售单品</strong><span>小袋 · 罐装 · 礼盒</span></div>
+          <div class="proof"><b><small style="margin-left:0;margin-right:1px">¥</small>12–220</b><strong>全阶梯价格带</strong><span>尝鲜走量 · 团购礼赠</span></div>
+        </div>
+      </div>
+      </div>
+      <figure class="hero-visual reveal" data-od-id="hero-visual">
+        <img src="brochure-a4-v3/assets/hero-cover-v3.jpg" width="1054" height="1492" alt="贵州纳雍高山牛肉主视觉">
+        <figcaption class="visual-caption">
+          <strong>原生牡蓉地，自然生态牛</strong>
+          <span>把高原牧场的产地信任，转化为终端货架上的品牌识别。</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="origin" data-od-id="origin-trust-section">
+      <div class="section-head reveal" data-od-id="origin-section-head">
+        <div>
+          <span class="kicker">Origin / Brand Trust</span>
+          <h2>贵州纳雍高原产地，可讲述的渠道信任</h2>
+        </div>
+        <p class="lede">高原生态散养黄牛，全链路溯源可查，地方风味工艺强化记忆，已入驻京东、天猫，终端识别统一。</p>
+      </div>
+      <div class="origin-panel" data-od-id="origin-trust-panel">
+        <div class="trust-collage reveal" aria-label="贵州高山牛肉真实产品与渠道信任素材" data-od-id="origin-evidence-collage">
+          <figure data-od-id="origin-evidence-gift">
+            <img src="brochure-a4-v3/assets/processed/gift-commercial-v1.jpg" width="1448" height="1086" alt="贵州高山牛肉礼盒与产品组合">
+            <figcaption class="trust-note">礼盒、罐装、小袋产品形成可采购的渠道组合</figcaption>
+          </figure>
+          <figure data-od-id="origin-evidence-snacks"><img src="brochure-a4-v3/assets/processed/snacks-commercial-v1.jpg" width="1448" height="1086" alt="高山牛肉休闲零食包装"></figure>
+          <figure data-od-id="origin-evidence-canned"><img src="brochure-a4-v3/assets/processed/canned-commercial-v1.jpg" width="1448" height="1086" alt="冷吃牛肉和牛肉酱罐装产品"></figure>
+        </div>
+        <div class="origin-copy" data-od-id="origin-copy-cards">
+          <article class="info-card navy reveal" data-od-id="origin-card-shelf">
+            <span class="kicker" style="color:var(--gold-200)">From Origin To Shelf</span>
+            <h3>从产地到货架</h3>
+            <p>贵州高原生态牛肉，叠加地方风味工艺与现代包装体系，形成稳定、清晰、便于流通的休闲食品产品线。</p>
+          </article>
+          <article class="info-card reveal" data-od-id="origin-card-channel-scenes">
+            <h3>适合进入的销售场景</h3>
+            <p>地方特产区、肉类休闲零食区、家庭佐餐货架、旅游伴手礼、企业福利与节庆团购。</p>
+          </article>
+          <article class="info-card gold reveal" data-od-id="origin-card-gift-reason">
+            <h3>礼赠客单的品牌理由</h3>
+            <p>“贵州高山牛肉”有明确地域表达，适合企业福利、客户答谢与文旅伴手礼建立体面度。</p>
+          </article>
+        </div>
+      </div>
+      <div class="origin-metrics reveal" data-od-id="origin-metrics">
+        <div class="metric"><b>全链路溯源</b><span>电子耳标、智能项圈、云平台，养殖到出厂数据可追溯。</span></div>
+        <div class="metric"><b>2000m 山顶牧场</b><span>贵州纳雍 2000 米海拔山顶改良草场，自然散养黄牛，原料品质稳定。</span></div>
+        <div class="metric"><b>已入驻电商</b><span>京东、天猫在售，线上背书与价格体系可供渠道参考。</span></div>
+        <div class="metric"><b>省级认证</b><span>省科技支撑计划项目与多项省级荣誉认证，工艺标准化。</span></div>
+      </div>
+    </section>
+    <section class="section" id="products" data-od-id="products-section">
+      <div class="section-head reveal" data-od-id="products-section-head">
+        <div>
+          <span class="kicker">Products · 按包装形态</span>
+          <h2>全部单品，按包装形态分三类</h2>
+        </div>
+        <p class="lede">即食小袋、佐餐罐装、组合礼盒。前两类是独立单品,礼盒则是把小袋与罐装组合装盒,可按预算混装。</p>
+      </div>
+      <div data-od-id="product-catalog">
+        <div class="cat-group" data-od-id="cat-group-snacks">
+          <div class="cat-group-head reveal"><span class="idx">01</span><h3>即食小袋</h3><p>原切黄牛肉、独立小袋、开袋即食。尝鲜装单袋尝鲜,分享装内含 8 小袋更划算。</p></div>
+          <div class="product-grid">
+            <article class="pcard reveal" data-od-id="product-shousi-20">
+              <div class="pcard-media"><img src="assets/products/shousi-bag.jpg" width="960" height="720" alt="手撕牛肉尝鲜装"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>手撕牛肉</h4><span class="form">尝鲜装</span></div>
+                <div class="pcard-tags"><span class="hot">尝鲜热销</span><span>原切</span><span>够硬够香</span></div>
+                <p class="pcard-desc">贵州高原黄牛原切手撕,嚼劲十足,随身解馋的单袋尝鲜款。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">20g / 袋</span><span class="s-price"><small>¥</small>12</span></li></ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-shousi-80">
+              <div class="pcard-media"><img src="assets/products/shousi-big-bag.jpg" width="960" height="720" alt="手撕牛肉分享装"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>手撕牛肉</h4><span class="form">分享装</span></div>
+                <div class="pcard-tags"><span>内含 8 小袋</span><span>家庭装</span><span>原切</span></div>
+                <p class="pcard-desc">8 小袋独立包装的家庭分享大袋,适合商超货架与电商整袋购买。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">80g / 袋 · 8小袋</span><span class="s-price"><small>¥</small>35</span></li></ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-lengchi-30">
+              <div class="pcard-media"><img src="assets/products/lengchi-bag.jpg" width="960" height="720" alt="冷吃牛肉尝鲜装 香辣孜然"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>冷吃牛肉</h4><span class="form">尝鲜装</span></div>
+                <div class="pcard-tags"><span class="hot">香辣 · 孜然</span><span>开袋即食</span></div>
+                <p class="pcard-desc">香辣、孜然双口味,原切牛肉入味冷吃,独立小袋即开即食。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">30g / 袋</span><span class="s-price"><small>¥</small>12</span></li></ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-lengchi-80">
+              <div class="pcard-media"><img src="assets/products/lengchi-big-bag.jpg" width="960" height="720" alt="冷吃牛肉分享装"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>冷吃牛肉</h4><span class="form">分享装</span></div>
+                <div class="pcard-tags"><span>内含 8 小袋</span><span>香辣 · 孜然</span></div>
+                <p class="pcard-desc">8 小袋分享大袋,香辣孜然可选,适合家庭常备与电商套装。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">80g / 袋 · 8小袋</span><span class="s-price"><small>¥</small>35</span></li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cat-group" data-od-id="cat-group-canned">
+          <div class="cat-group-head reveal"><span class="idx">02</span><h3>佐餐罐装</h3><p>大块原切、罐装锁鲜,开罐拌饭拌面即食。适合家庭餐桌、社区团购、电商组合装与特产店复购。</p></div>
+          <div class="product-grid">
+            <article class="pcard reveal" data-od-id="product-lengchi-can">
+              <div class="pcard-media"><img src="assets/products/lengchi-can.jpg" width="960" height="720" alt="冷吃牛肉佐餐罐 香辣"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>冷吃牛肉</h4><span class="form">佐餐罐</span></div>
+                <div class="pcard-tags"><span class="hot">香辣</span><span>大块原切</span></div>
+                <p class="pcard-desc">香辣大块冷吃牛肉,罐装锁鲜,开罐即食、佐餐下饭皆宜。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">160g / 罐</span><span class="s-price"><small>¥</small>36</span></li></ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-huangmen">
+              <div class="pcard-media"><img src="assets/products/huangmen-can.jpg" width="960" height="720" alt="黄焖牛肉佐餐罐"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>黄焖牛肉</h4><span class="form">佐餐罐</span></div>
+                <div class="pcard-tags"><span>大份佐餐</span><span>原切牛后腿</span></div>
+                <p class="pcard-desc">黄牛后腿原切大块黄焖,汤汁浓郁,拌饭拌面一罐满足。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">280g / 罐</span><span class="s-price"><small>¥</small>28</span></li></ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-xianggu">
+              <div class="pcard-media"><img src="assets/products/xianggu-can.jpg" width="960" height="720" alt="香菇牛肉酱"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>香菇牛肉酱</h4><span class="form">拌酱罐</span></div>
+                <div class="pcard-tags"><span class="hot">固形物≥70%</span><span>拌饭拌面</span></div>
+                <p class="pcard-desc">精选牛肉配香菇,固形物含量≥70%,拌饭拌面、佐粥配馍的万能酱。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">90g / 罐</span><span class="s-price"><small>¥</small>12</span></li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cat-group" data-od-id="cat-group-gift">
+          <div class="cat-group-head reveal"><span class="idx">03</span><h3>礼盒 · 特产</h3><p>礼盒把小袋与罐装组合装盒,两款民族包装可选、按预算混装,价格随定制量报价;特色牛干巴为高客单特产单品。</p></div>
+          <div class="product-grid">
+            <article class="pcard reveal" data-od-id="product-gift-orange">
+              <div class="pcard-media"><img src="assets/products/giftbox.jpg" width="960" height="720" alt="高山牛肉礼盒 橙金款"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>高山牛肉礼盒</h4><span class="form">橙金款</span></div>
+                <div class="pcard-tags"><span class="hot">按量定制</span><span>内含小袋+罐装</span></div>
+                <p class="pcard-desc">橙金民族插画礼盒,喜庆大气,把小袋与罐装组合装盒,规格与内容物可按采购量定制。</p>
+                <ul class="pcard-specs">
+                  <li><span class="s-spec">组合装 · 可混装</span><span class="s-price">按定制量报价</span></li>
+                </ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-gift-red">
+              <div class="pcard-media"><img src="assets/products/giftbox-800g.jpg" width="960" height="720" alt="高山牛肉礼盒 红金款"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>高山牛肉礼盒</h4><span class="form">红金款</span></div>
+                <div class="pcard-tags"><span class="hot">按量定制</span><span>手提礼盒</span><span>节礼首选</span></div>
+                <p class="pcard-desc">红金烫金手提礼盒,更高端体面,适合企业福利、客户答谢与节庆团购,内容物按预算定制。</p>
+                <ul class="pcard-specs">
+                  <li><span class="s-spec">组合装 · 可混装</span><span class="s-price">按定制量报价</span></li>
+                </ul>
+              </div>
+            </article>
+            <article class="pcard reveal" data-od-id="product-niuganba">
+              <div class="pcard-media"><img src="assets/products/niuganba.jpg" width="960" height="720" alt="特色牛干巴"></div>
+              <div class="pcard-body">
+                <div class="pcard-name"><h4>特色牛干巴</h4><span class="form">特产袋装</span></div>
+                <div class="pcard-tags"><span class="hot">苗族风味</span><span>高原风干</span><span>可蒸炸煮炒</span></div>
+                <p class="pcard-desc">海拔 1800 米高原牧场放养黄牛,苗家配方腌制风干,手提牛皮纸袋装、带透明开窗的高端特产。</p>
+                <ul class="pcard-specs"><li><span class="s-spec">350g / 袋 · 约重</span><span class="s-price"><small>¥</small>148</span></li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="price-note" data-od-id="price-note">标价为建议市场零售价,实际供货价、省内外一件代发价以合作报价为准。</p>
+      </div>
+    </section>
+
+    <section class="section" id="channels" data-od-id="channels-section">
+      <div class="section-head reveal" data-od-id="channels-section-head">
+        <div>
+          <span class="kicker">Channel Value</span>
+          <h2>五类渠道的合作价值</h2>
+        </div>
+        <p class="lede">以小袋即食、家庭佐餐、礼盒团购三类产品结构覆盖不同消费场景，方便渠道按客单价、陈列位置和采购预算进行组合。</p>
+      </div>
+      <div class="channel-grid reveal" data-od-id="channel-value-grid">
+        <article class="channel-card wide" data-od-id="channel-card-retail">
+          <div class="channel-top"><span class="channel-tag">高频走量</span><span class="channel-num">01</span></div>
+          <h3>商超便利</h3>
+          <p>20g/30g 独立小袋切入收银台、端架和肉类零食区，低门槛拉动尝鲜；80g 分享大袋与佐餐罐装承接家庭货架复购。</p>
+          <div class="channel-fit"><b>推荐货盘</b><span>小袋尝鲜装（¥12）+ 80g 分享装（¥35）+ 佐餐罐</span></div>
+        </article>
+        <article class="channel-card wide featured" data-od-id="channel-card-group-gift">
+          <div class="channel-top"><span class="channel-tag">高客单定制</span><span class="channel-num">02</span></div>
+          <h3>团购礼品</h3>
+          <p>橙金、红金两款民族风礼盒体面大气，支持按预算混装小袋与罐装，适配节庆送礼、商协会采购与客户答谢。</p>
+          <div class="channel-fit"><b>推荐货盘</b><span>橙金/红金定制礼盒（参考 ¥188–220 起）+ 特色牛干巴</span></div>
+        </article>
+        <article class="channel-card" data-od-id="channel-card-tourism">
+          <div class="channel-top"><span class="channel-tag">地域记忆</span><span class="channel-num">03</span></div>
+          <h3>文旅景区</h3>
+          <p>贵州纳雍高山牛肉与苗族风味自带地域辨识度，适合特产门店组合陈列与游客随手礼。</p>
+          <div class="channel-fit"><b>推荐货盘</b><span>独立小袋 + 特色牛干巴（¥148）</span></div>
+        </article>
+        <article class="channel-card" data-od-id="channel-card-live-commerce">
+          <div class="channel-top"><span class="channel-tag">梯度转化</span><span class="channel-num">04</span></div>
+          <h3>电商直播</h3>
+          <p>¥12 尝鲜福利款引流，自然承接 ¥28–36 罐装组合与礼盒正价款，价格带清晰易成套。</p>
+          <div class="channel-fit"><b>推荐货盘</b><span>小袋引流装 + 佐餐三罐组合装</span></div>
+        </article>
+        <article class="channel-card" data-od-id="channel-card-enterprise">
+          <div class="channel-top"><span class="channel-tag">企业专供</span><span class="channel-num">05</span></div>
+          <h3>企业福利</h3>
+          <p>既有贵州原产地品牌感又兼顾家庭实用性，适合员工节日福利、周年礼赠与定制采购。</p>
+          <div class="channel-fit"><b>推荐货盘</b><span>红金手提礼盒 · 按采购量定制报价</span></div>
+        </article>
+      </div>
+      <div class="pathway reveal" id="channel-plan" aria-label="组合销售价格带" data-od-id="channel-price-pathway">
+        <div class="path-step"><small>Entry</small><b>12 元尝鲜</b><span>20g/30g 小包装适合收银台、便利店和景区即买即食。</span></div>
+        <div class="path-step"><small>Core</small><b>28–36 元复购</b><span>80g 休闲大袋、佐餐罐装承接家庭消费、电商套装和社区团购。</span></div>
+        <div class="path-step"><small>Gift</small><b>188–220 元礼盒</b><span>用于节礼、企业福利、客户答谢和区域伴手礼，支持定制组合。</span></div>
+      </div>
+    </section>
+    <section class="section" id="gift" data-od-id="gift-section">
+      <div class="section-head reveal" data-od-id="gift-section-head">
+        <div>
+          <span class="kicker">Gift / Customization</span>
+          <h2>礼盒系列承接团购与节礼采购</h2>
+        </div>
+        <p class="lede">围绕节庆送礼、企业福利、客户答谢、文旅伴手礼，提供规格组合、外盒信息、渠道专供和团购价策略。</p>
+      </div>
+      <div class="gift-layout" data-od-id="gift-layout">
+        <div class="gift-gallery reveal" data-od-id="gift-gallery">
+          <figure><img src="brochure-a4-v3/assets/processed/gift-commercial-v1.jpg" width="1448" height="1086" alt="高山牛肉礼盒商业陈列"></figure>
+          <figure><img src="brochure-a4-v3/assets/original-gift-open.jpg" width="1151" height="2047" alt="高山牛肉打开式礼盒效果图"></figure>
+        </div>
+        <div class="origin-copy" data-od-id="gift-copy-cards">
+          <article class="info-card gold reveal" data-od-id="gift-card-custom">
+            <h3>可定制</h3>
+            <p>礼盒规格、混装方案、团购专供款，可按预算组合牛干巴、休闲小包和佐餐罐装。</p>
+          </article>
+          <article class="info-card reveal" data-od-id="gift-card-group-buyer">
+            <h3>团购客户关注</h3>
+            <p>预算、交付周期、外盒体面度、渠道专供感和可复购性。</p>
+          </article>
+          <article class="info-card miao reveal" data-od-id="gift-card-tourism-channel">
+            <span class="miao-badge"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L9.8 5.2L14 3.8L11.8 7.6L15 10L10.6 10.6L11.5 14.8L8 12.2L4.5 14.8L5.4 10.6L1 10L4.2 7.6L2 3.8L6.2 5.2Z" stroke="#D8B372" stroke-width="1.1"/><circle cx="8" cy="8" r="1.8" fill="#E06A2B"/></svg>苗族非遗 · 纳雍箐苗</span>
+            <h3>文旅渠道关注</h3>
+            <p>传承贵州纳雍箐苗百年非遗风味，自带可讲述的地域文化记忆；礼盒轻巧便携、价格梯度完整，兼顾景区特产陈列与游客伴手礼高转化。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact" data-od-id="contact-section">
+      <div class="contact-inner" data-od-id="contact-inner">
+        <div class="contact-intro">
+          <span class="kicker">Cooperation</span>
+          <h2>欢迎渠道客户建立长期合作</h2>
+          <p>根据客户渠道类型，提供产品组合、价格政策、礼盒定制与供货方案。适合农产品流通、商协会、经销商、团购客户、电商直播和企业福利采购。</p>
+          <ul class="coop-list" data-od-id="contact-coop-list">
+            <li><strong>产品与价格</strong><span>三条产品线 SKU、批发与建议零售价格带、组合上架建议。</span></li>
+            <li><strong>礼盒与团购</strong><span>礼盒规格混装、节礼与企业福利专供款、团购价策略。</span></li>
+            <li><strong>供货与对接</strong><span>区域渠道政策、交付周期、首批合作建议与样品寄送。</span></li>
+          </ul>
+        </div>
+        <aside class="contact-card" aria-label="联系方式" data-od-id="contact-card">
+          <h3>贵州牡蓉 · 渠道合作</h3>
+          <div class="contact-line"><span>产地</span><strong>贵州毕节纳雍水东山顶农场</strong></div>
+          <div class="contact-qr" data-od-id="contact-qr">
+            <div class="qr-slot" role="img" aria-label="微信咨询二维码">
+              <span class="qr-hint">微信<br>二维码</span>
+            </div>
+            <p class="qr-caption">微信扫码咨询<br><span>扫码或保存图片后扫码 · 合作对接 / 产品资料 / 报价</span></p>
+          </div>
+          <a class="button secondary" href="#products" data-od-id="contact-back-products-cta">回看产品组合</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bar" aria-label="移动端快捷咨询" data-od-id="mobile-sticky-bar">
+    <a class="sec" href="#products" data-od-id="mobile-products-cta">产品组合</a>
+    <a class="pri" href="#contact" data-od-id="mobile-consult-cta">立即咨询</a>
+  </nav>
+
+  <footer class="site-footer" data-od-id="site-footer">HMRONG 牡蓉 · 贵州高山牛肉渠道招商合作</footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+
+    if ('IntersectionObserver' in window) {
+      const revealNodes = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+      revealNodes.forEach((node) => {
+        if (node.getBoundingClientRect().top < window.innerHeight + 80) {
+          node.classList.add('visible');
+        } else {
+          io.observe(node);
+        }
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach((node) => node.classList.add('visible'));
+    }
+
+    // 5-zone mobile CTA state machine:
+    // Zone 1 (Hero): top nav-cta visible, bottom bar hidden
+    // Zone 2 (Origin): top nav-cta hidden, bottom bar shows [产品组合 | 立即咨询]
+    // Zone 3 (Products): top nav-cta hidden, bottom bar shows single [立即咨询] (already viewing products)
+    // Zone 4 (Channels/Gift): top nav-cta hidden, bottom bar shows [产品组合 | 立即咨询]
+    // Zone 5 (Contact): top nav-cta hidden, bottom bar hidden (contact card & QR already visible)
+    const mobileBar = document.querySelector('.mobile-bar');
+    const heroActions = document.querySelector('.hero-actions');
+    const productsSection = document.querySelector('#products');
+    const contactSection = document.querySelector('#contact');
+    if (mobileBar && heroActions) {
+      let ticking = false;
+      const updateMobileCtas = () => {
+        ticking = false;
+        const vh = window.innerHeight || 700;
+        const heroRect = heroActions.getBoundingClientRect();
+        const heroPassed = heroRect.bottom < 70;
+        const contactRect = contactSection ? contactSection.getBoundingClientRect() : null;
+        const inContact = contactRect ? (contactRect.top < vh * 0.78) : false;
+        const prodRect = productsSection ? productsSection.getBoundingClientRect() : null;
+        const inProducts = prodRect ? (prodRect.top < vh * 0.55 && prodRect.bottom > vh * 0.35) : false;
+
+        document.body.classList.toggle('hero-passed', heroPassed);
+        const showBar = heroPassed && !inContact;
+        mobileBar.classList.toggle('is-visible', showBar);
+        mobileBar.classList.toggle('in-products', showBar && inProducts);
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateMobileCtas);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateMobileCtas();
+    }
+
+    // Smooth in-page scrolling without ever changing the URL / hash,
+    // so a sandboxed preview can never navigate to an unknown route.
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        event.preventDefault();
+        if (event.detail > 0) link.blur();
+        const header = document.querySelector('.site-header');
+        const offset = (header ? header.offsetHeight : 64) + 10;
+        const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+        window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
