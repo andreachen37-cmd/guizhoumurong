@@ -356,13 +356,13 @@
     .ranch-strip {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 16px;
     }
     .ranch-card {
       position: relative;
       margin: 0;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 21 / 9;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border-soft);
@@ -1117,7 +1117,8 @@
       .trust-collage { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
       .trust-collage figure:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
       .trust-collage figure { aspect-ratio: 4 / 3; }
-      .ranch-strip { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+      .ranch-strip { grid-template-columns: 1fr; margin-top: 14px; }
+      .ranch-card { aspect-ratio: 16 / 9; }
       .ranch-cap { left: 14px; right: 14px; bottom: 12px; }
       .ranch-cap strong { font-size: 15px; }
       .ranch-cap span { font-size: 11.5px; }
@@ -1231,19 +1232,12 @@
           </article>
         </div>
       </div>
-      <div class="ranch-strip reveal" aria-label="纳雍山顶牧场与智慧溯源实景" data-od-id="origin-ranch-strip">
+      <div class="ranch-strip reveal" aria-label="纳雍山顶牧场实景" data-od-id="origin-ranch-strip">
         <figure class="ranch-card">
-          <img src="assets/origin/ranch-pasture.jpg" width="1200" height="675" alt="贵州纳雍2000米山顶生态牧场实景">
+          <img src="assets/origin/ranch-pasture.jpg" width="1440" height="720" alt="贵州纳雍2000米山顶生态牧场实拍">
           <figcaption class="ranch-cap">
-            <strong>海拔 2000m 山顶牧场实景</strong>
-            <span>贵州纳雍高原改良草场，自然生态散养黄牛</span>
-          </figcaption>
-        </figure>
-        <figure class="ranch-card">
-          <img src="assets/origin/ranch-traceability.jpg" width="1200" height="675" alt="贵州高山黄牛电子耳标与智能定位项圈溯源实景">
-          <figcaption class="ranch-cap">
-            <strong>电子耳标 · 智能项圈溯源</strong>
-            <span>一牛一码数字化管理，养殖到出厂全程可追溯</span>
+            <strong>海拔 2000m · 纳雍山顶生态牧场实拍</strong>
+            <span>贵州毕节纳雍高原改良草场，自然散养黄牛，源头实景可见</span>
           </figcaption>
         </figure>
       </div>
