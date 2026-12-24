@@ -680,16 +680,173 @@
     }
     .qr-slot {
       flex: 0 0 auto;
-      width: 104px;
-      height: 104px;
+      width: 118px;
+      height: 118px;
+      padding: 6px;
       display: grid;
       place-items: center;
-      border-radius: var(--radius-sm);
+      border-radius: 14px;
       background: #fff;
-      border: 1px dashed var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      cursor: zoom-in;
+      transition: transform .18s ease;
     }
-    .qr-slot img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
-    .qr-hint { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-align: center; line-height: 1.4; }
+    .qr-slot:active { transform: scale(0.98); }
+    .qr-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      -webkit-touch-callout: default;
+      user-select: auto;
+      pointer-events: auto;
+    }
+    body.qr-modal-open .qr-slot img { visibility: hidden; }
+    .qr-meta { display: grid; gap: 6px; min-width: 0; }
+    .qr-title { color: #fff; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+    .qr-sub { color: rgba(255, 255, 255, 0.74); font-size: 12.5px; line-height: 1.5; }
+    .qr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .qr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .qr-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255,255,255,.42); }
+    .qr-btn.pri {
+      background: var(--orange-500);
+      border-color: transparent;
+      color: #fff;
+    }
+    .qr-btn.pri:hover { background: var(--orange-600); }
+    .qr-btn[hidden] { display: none !important; }
+
+    /* Fullscreen QR modal (single QR in viewport for reliable WeChat long-press) */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(13, 22, 40, 0.76);
+      backdrop-filter: blur(8px);
+    }
+    .qr-modal.open { display: grid; }
+    .qr-modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      color: var(--navy-900);
+      border-radius: 22px;
+      padding: 24px 22px 22px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+      position: relative;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+    .qr-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--navy-900);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qr-modal-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(22, 34, 56, 0.06);
+      color: var(--navy-900);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .qr-modal-title { font-size: 18px; font-weight: 800; color: var(--navy-900); margin: 0; }
+    .qr-modal-frame {
+      width: 248px;
+      height: 248px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 24px rgba(22, 34, 56, 0.08);
+    }
+    .qr-modal-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      -webkit-touch-callout: default;
+      user-select: auto;
+      pointer-events: auto;
+    }
+    .qr-modal-tip {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 26ch;
+    }
+    .qr-modal-tip b { color: var(--navy-900); }
+    .qr-modal-btns {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .qr-modal-btns.single { grid-template-columns: 1fr; }
+    .qr-modal-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--navy-900);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .qr-modal-btn.wx {
+      background: #07C160;
+      border-color: transparent;
+      color: #fff;
+    }
+    .qr-modal-btn[hidden] { display: none !important; }
+    .qr-toast {
+      font-size: 12px;
+      color: var(--orange-600);
+      font-weight: 600;
+      min-height: 18px;
+      line-height: 1.45;
+    }
     .contact-intro { display: grid; align-content: start; gap: 0; }
     .coop-list {
       margin: clamp(22px, 3vw, 30px) 0 0;
@@ -934,7 +1091,7 @@
       .contact-line { grid-template-columns: 42px 1fr; gap: 8px; font-size: 13px; }
       .contact-line strong { font-size: 15.5px; line-height: 1.4; }
       .contact-qr { gap: 12px; padding-top: 14px; }
-      .qr-slot { width: 88px; height: 88px; }
+      .qr-slot { width: 108px; height: 108px; padding: 5px; }
       .coop-list { order: 5; margin-top: 2px; }
       .coop-list li { padding: 11px 0; }
       .section-head h2 { font-size: 24px; text-wrap: balance; }
@@ -1249,10 +1406,17 @@
           <h3>贵州牡蓉 · 渠道合作</h3>
           <div class="contact-line"><span>产地</span><strong>贵州毕节纳雍水东山顶农场</strong></div>
           <div class="contact-qr" data-od-id="contact-qr">
-            <div class="qr-slot" role="img" aria-label="微信咨询二维码">
-              <span class="qr-hint">微信<br>二维码</span>
+            <div class="qr-slot" id="qrSlotTrigger" title="点击放大二维码">
+              <img src="assets/wechat-qr.png" width="720" height="720" alt="贵州牡蓉渠道合作微信二维码">
             </div>
-            <p class="qr-caption">微信扫码咨询<br><span>扫码或保存图片后扫码 · 合作对接 / 产品资料 / 报价</span></p>
+            <div class="qr-meta">
+              <strong class="qr-title" id="qrTitle">微信扫码咨询</strong>
+              <span class="qr-sub" id="qrSub">合作对接 / 样品寄送 / 渠道报价</span>
+              <div class="qr-actions">
+                <button type="button" class="qr-btn pri" id="qrZoomBtn">放大二维码</button>
+                <a class="qr-btn" id="qrSaveInlineBtn" href="assets/wechat-qr.png" download="牡蓉渠道合作-微信二维码.png" hidden>保存图片</a>
+              </div>
+            </div>
           </div>
           <a class="button secondary" href="#products" data-od-id="contact-back-products-cta">回看产品组合</a>
         </aside>
@@ -1264,6 +1428,23 @@
     <a class="sec" href="#products" data-od-id="mobile-products-cta">产品组合</a>
     <a class="pri" href="#contact" data-od-id="mobile-consult-cta">立即咨询</a>
   </nav>
+
+  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="qr-modal-card">
+      <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="关闭">×</button>
+      <span class="qr-modal-tag">贵州牡蓉 · 渠道合作</span>
+      <h3 class="qr-modal-title" id="qrModalTitle">长按或扫码添加微信</h3>
+      <div class="qr-modal-frame">
+        <img src="assets/wechat-qr.png" width="720" height="720" alt="贵州牡蓉渠道合作微信二维码">
+      </div>
+      <p class="qr-modal-tip" id="qrModalTip">请使用微信「扫一扫」添加渠道对接微信。</p>
+      <div class="qr-modal-btns" id="qrModalBtns">
+        <a class="qr-modal-btn" id="qrModalSave" href="assets/wechat-qr.png" download="牡蓉渠道合作-微信二维码.png">保存二维码</a>
+        <button type="button" class="qr-modal-btn wx" id="qrModalOpenWx">打开微信</button>
+      </div>
+      <div class="qr-toast" id="qrToast" aria-live="polite"></div>
+    </div>
+  </div>
 
   <footer class="site-footer" data-od-id="site-footer">HMRONG 牡蓉 · 贵州高山牛肉渠道招商合作</footer>
 
@@ -1346,6 +1527,92 @@
         window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
       });
     });
+
+    // Adaptive WeChat / Mobile Browser / Desktop QR code interaction
+    (() => {
+      const ua = navigator.userAgent || "";
+      const isWeChat = /MicroMessenger/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const qrTitle = document.getElementById("qrTitle");
+      const qrSub = document.getElementById("qrSub");
+      const qrZoomBtn = document.getElementById("qrZoomBtn");
+      const qrSaveInlineBtn = document.getElementById("qrSaveInlineBtn");
+      const qrSlotTrigger = document.getElementById("qrSlotTrigger");
+      const modal = document.getElementById("qrModal");
+      const modalClose = document.getElementById("qrModalClose");
+      const modalTitle = document.getElementById("qrModalTitle");
+      const modalTip = document.getElementById("qrModalTip");
+      const modalBtns = document.getElementById("qrModalBtns");
+      const modalSave = document.getElementById("qrModalSave");
+      const modalOpenWx = document.getElementById("qrModalOpenWx");
+      const toast = document.getElementById("qrToast");
+
+      if (isWeChat) {
+        if (qrTitle) qrTitle.textContent = "长按二维码 · 直接加微信";
+        if (qrSub) qrSub.textContent = "长按左侧二维码识别添加，或点下方放大更顺手";
+        if (qrZoomBtn) qrZoomBtn.textContent = "放大长按识别";
+        if (modalTitle) modalTitle.textContent = "长按下方二维码添加";
+        if (modalTip) modalTip.innerHTML = "手指<b>长按二维码 1 秒</b> → 点击「识别图中二维码」即可添加好友";
+        if (modalSave) modalSave.hidden = true;
+        if (modalOpenWx) modalOpenWx.hidden = true;
+        if (modalBtns) modalBtns.style.display = "none";
+      } else if (isMobile) {
+        if (qrTitle) qrTitle.textContent = "保存二维码 · 微信扫码添加";
+        if (qrSub) qrSub.textContent = "点击放大或保存图片，打开微信「扫一扫 → 相册」";
+        if (qrZoomBtn) qrZoomBtn.textContent = "放大 / 打开微信";
+        if (qrSaveInlineBtn) qrSaveInlineBtn.hidden = false;
+        if (modalTitle) modalTitle.textContent = "保存图片 → 去微信扫码";
+        if (modalTip) modalTip.innerHTML = "<b>长按二维码保存图片</b>（或点保存），再点「打开微信」→ 右上角「扫一扫 → 相册」";
+      } else {
+        if (qrTitle) qrTitle.textContent = "手机微信扫一扫咨询";
+        if (qrSub) qrSub.textContent = "合作对接 / 产品资料 / 渠道报价（点击可放大）";
+        if (qrZoomBtn) qrZoomBtn.textContent = "放大扫码";
+        if (modalTitle) modalTitle.textContent = "手机微信扫一扫添加";
+        if (modalTip) modalTip.innerHTML = "打开手机微信「扫一扫」，对准上方二维码即可添加渠道对接微信";
+        if (modalOpenWx) modalOpenWx.hidden = true;
+        if (modalBtns) modalBtns.classList.add("single");
+      }
+
+      const openModal = () => {
+        if (!modal) return;
+        if (toast) toast.textContent = "";
+        modal.classList.add("open");
+        document.body.classList.add("qr-modal-open");
+      };
+      const closeModal = () => {
+        if (!modal) return;
+        modal.classList.remove("open");
+        document.body.classList.remove("qr-modal-open");
+      };
+
+      if (qrZoomBtn) qrZoomBtn.addEventListener("click", openModal);
+      // In WeChat, allow direct long-press on inline QR without stealing touch, only open modal on quick tap
+      if (qrSlotTrigger) {
+        let pressTimer = 0;
+        let longPressed = false;
+        qrSlotTrigger.addEventListener("touchstart", () => {
+          longPressed = false;
+          pressTimer = setTimeout(() => { longPressed = true; }, 320);
+        }, { passive: true });
+        qrSlotTrigger.addEventListener("touchend", () => clearTimeout(pressTimer), { passive: true });
+        qrSlotTrigger.addEventListener("click", () => { if (!longPressed) openModal(); });
+      }
+      if (modalClose) modalClose.addEventListener("click", closeModal);
+      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      if (modalSave) {
+        modalSave.addEventListener("click", () => {
+          if (toast) toast.textContent = "如手机未自动保存到相册，可直接长按上方二维码存储图片";
+        });
+      }
+      if (modalOpenWx) {
+        modalOpenWx.addEventListener("click", () => {
+          if (toast) toast.textContent = "正在尝试打开微信… 如未跳转请手动切回微信，点「扫一扫 → 相册」选择刚保存的二维码";
+          window.location.href = "weixin://";
+        });
+      }
+    })();
   </script>
 </body>
 </html>
