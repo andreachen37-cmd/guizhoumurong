@@ -353,6 +353,49 @@
     .info-card.navy h3 { color: #fff; }
     .info-card.navy p { color: rgba(255, 255, 255, 0.82); }
     .info-card.gold { background: var(--gold-100); border-color: var(--gold-200); }
+    .ranch-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ranch-card {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--navy-900);
+      box-shadow: var(--shadow-card);
+    }
+    .ranch-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .ranch-card:hover img { transform: scale(1.03); }
+    .ranch-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 46%, rgba(13, 22, 40, 0.82));
+      pointer-events: none;
+    }
+    .ranch-cap {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 14px;
+      z-index: 1;
+      display: grid;
+      gap: 3px;
+      color: #fff;
+    }
+    .ranch-cap strong { font: 800 16px/1.25 var(--font-cjk); letter-spacing: .02em; }
+    .ranch-cap span { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.84); }
     .origin-metrics {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1074,6 +1117,10 @@
       .trust-collage { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
       .trust-collage figure:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
       .trust-collage figure { aspect-ratio: 4 / 3; }
+      .ranch-strip { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+      .ranch-cap { left: 14px; right: 14px; bottom: 12px; }
+      .ranch-cap strong { font-size: 15px; }
+      .ranch-cap span { font-size: 11.5px; }
       .origin-metrics { grid-template-columns: 1fr; }
       .channel-grid { grid-template-columns: 1fr; }
       .channel-card, .channel-card.wide, .channel-card.featured { grid-column: span 1; padding: 20px 18px 18px; }
@@ -1183,6 +1230,22 @@
             <p>“贵州高山牛肉”有明确地域表达，适合企业福利、客户答谢与文旅伴手礼建立体面度。</p>
           </article>
         </div>
+      </div>
+      <div class="ranch-strip reveal" aria-label="纳雍山顶牧场与智慧溯源实景" data-od-id="origin-ranch-strip">
+        <figure class="ranch-card">
+          <img src="assets/origin/ranch-pasture.jpg" width="1200" height="675" alt="贵州纳雍2000米山顶生态牧场实景">
+          <figcaption class="ranch-cap">
+            <strong>海拔 2000m 山顶牧场实景</strong>
+            <span>贵州纳雍高原改良草场，自然生态散养黄牛</span>
+          </figcaption>
+        </figure>
+        <figure class="ranch-card">
+          <img src="assets/origin/ranch-traceability.jpg" width="1200" height="675" alt="贵州高山黄牛电子耳标与智能定位项圈溯源实景">
+          <figcaption class="ranch-cap">
+            <strong>电子耳标 · 智能项圈溯源</strong>
+            <span>一牛一码数字化管理，养殖到出厂全程可追溯</span>
+          </figcaption>
+        </figure>
       </div>
       <div class="origin-metrics reveal" data-od-id="origin-metrics">
         <div class="metric"><b>全链路溯源</b><span>电子耳标、智能项圈、云平台，养殖到出厂数据可追溯。</span></div>
